@@ -1,0 +1,319 @@
+ Units
+
+  Switch to Imperial/Metric
+
+  Temperature
+
+  Celsius (°C)
+  Fahrenheit (°F)
+
+  Wind Speed
+
+  km/h
+  mph
+
+  Precipitation
+
+  Millimeters (mm)
+  Inches (in)
+
+  How's the sky looking today?
+
+  Search for a city, e.g., New York
+  Search
+
+  Feels like
+  <!-- Insert temperature here -->
+
+  Humidity
+  <!-- Insert humidity here -->
+
+  Wind
+  <!-- Insert wind here -->
+
+  Precipitation
+  <!-- Insert precipitation here -->
+
+  Daily forecast
+  <!-- Insert daily forecast for the next 7 days here -->
+
+  Hourly forecast
+  <!-- Insert hourly forecast for the selected day here -->
+
+
+
+
+@layer global {
+
+/* dm-sans-300 - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 300;
+    src: url('/assets/fonts/dm-sans-v17-latin-300.woff2') format('woff2');
+}
+/* dm-sans-500 - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 500;
+    src: url('/assets/fonts/dm-sans-v17-latin-500.woff2') format('woff2');
+}
+/* dm-sans-600 - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 600;
+    src: url('/assets/fonts/dm-sans-v17-latin-600.woff2') format('woff2');
+}
+/* dm-sans-600italic - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'DM Sans';
+    font-style: italic;
+    font-weight: 600;
+    src: url('/assets/fonts/dm-sans-v17-latin-600italic.woff2') format('woff2');
+}
+/* dm-sans-700 - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 700;
+    src: url('/assets/fonts/dm-sans-v17-latin-700.woff2') format('woff2');
+}
+
+/* bricolage-grotesque-600 - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'Bricolage Grotesque';
+    font-style: normal;
+    font-weight: 600;
+    src: url('/assets/fonts/bricolage-grotesque-v9-latin-600.woff2') format('woff2');
+}
+
+:root {
+    --c-Neutral-900: hsl(243, 96%, 9%);
+    --c-Neutral-800: hsl(243, 27%, 20%);
+    --c-Neutral-700: hsl(243, 23%, 24%);
+    --c-Neutral-600: hsl(243, 23%, 30%);
+    --c-Neutral-300: hsl(240, 6%, 70%);
+    --c-Neutral-200: hsl(250, 6%, 84%);
+    --c-Neutral-0: hsl(0, 0%, 100%);
+    --c-Blue-500: hsl(233, 67%, 56%);
+    --c-Blue-700: hsl(248, 70%, 36%);
+
+    --color-main-bg: var(--c-Neutral-900);
+    --color-text-light: var(--c-Neutral-0);
+    --color-md-light: var(--c-Neutral-200);
+    --color-panel-bg-dark: var(--c-Neutral-800);
+    --color-panel-bg-dark-hover: var(--c-Neutral-700);
+    --color-panel-bg-med: var(--c-Neutral-700);
+    --color-panel-bg-light: var(--c-Neutral-600);
+    --color-panel-border: var(--c-Neutral-600);
+    --color-button: var(--c-Blue-500);
+    --color-button-hover: var(--c-Blue-700);
+
+    --fs-96: calc(96 / 16 * 1rem);
+    --fs-52: calc(52 / 16 * 1rem);
+    --fs-32: calc(32 / 16 * 1rem);
+    --fs-28: calc(28 / 16 * 1rem);
+    --fs-20: calc(20 / 16 * 1rem);
+    --fs-18: calc(18 / 16 * 1rem);
+    --fs-16: calc(16 / 16 * 1rem);
+    --fs-14: calc(14 / 16 * 1rem);
+
+    --font-size-h1: var(--fs-52);
+    --font-size-dropdown: var(--fs-14);
+    --font-size-search: var(--fs-20);
+    --font-size-button: var(--fs-20);
+    --font-size-city: var(--fs-28);
+    --font-size-date: var(--fs-18);
+    --font-size-temp: var(--fs-96);
+    --font-size--temp-panel: var(--fs-18);
+    --font-size-panel-title: var(--fs-32);
+    --font-size-daily-forecast: var(--fs-20);
+    --font-size--forecast-title: var(--fs-20);
+    --font-size-daily-forecast-day: var(--fs-18);
+    --font-size-daily-forecast-dropdonm: var(--fs-16);
+    --font-size--forecast-hour: var(--fs-20);
+
+    @media (width >= calc(700 / 16 * 1rem)) {
+        --font-size-dropdown: var(--fs-16);
+    }
+}
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+body {
+    font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+    font-weight: 500;
+    background-color: var(--color-main-bg);
+    color: var(--color-text-light);
+}
+
+h1, h2, h3 {
+    font-family: 'Bricolage Grotesque', Arial, Helvetica, sans-serif;
+}
+
+
+  input,
+   button,
+   text-area {
+    font: inherit;
+    width: 100%;
+    border: none;
+ }
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr calc(100% - 32px) 1fr;
+
+    @media (width >= calc(700 / 16 * 1rem)) {
+        grid-template-columns: 1fr min(calc(100% - 48px), calc(1216 / 16 * 1rem)) 1fr;
+    }
+}
+
+.wrapper > * {
+    grid-column: 2;
+}
+
+.visually-hidden {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+
+    &.skip-link:focus {
+position: relative;left: 0;
+width: auto;
+height: auto;
+background-color: var(--color-main-bg);
+color: var(--color-text-light);
+padding: 10px;
+border: 2px solid var(--color-text-light);
+
+
+
+    }
+}
+
+} /* closes @layer global */
+
+@layer component {
+    .header {
+
+        .header__content{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block-start: 16px;
+
+        
+    }
+        .header_homelink { 
+            
+        }
+        .header_dropdown{
+            width: calc(90 / 16 * 1rem);
+
+        }
+        .header_logo {
+            width: calc(137 / 16 * 1rem);
+
+            @media (width >= calc(700 / 16 * 1rem))  {
+                width: calc(197 / 16 * 1rem);
+            }
+        }
+
+    }
+
+.hero {
+
+    .hero_content{
+        display: grid;
+        justify-content:  center;
+        padding-block-start: 48px;
+
+    }
+    .hero_title {
+        font-size: var(--font-size-h1);
+        margin-block-end: 48px;
+        text-align: center;
+        line-height: 1.2;
+       
+
+@media (width >= calc(700 / 16 * 1rem)) {
+    max-width: 15ch;
+
+
+}
+
+
+    }
+
+    .hero_search{
+        display: grid;
+        gap: 12px 16px;
+
+
+
+
+
+
+    }
+
+    .hero_textbox{
+        background-image: url(./assets/images/icon-search.svg);
+        background-repeat: no-repeat;
+        
+        border: none;
+        background-color: var(--color-panel-bg-dark);
+        font-size: var(--font-size-search);
+        padding: 16px 20px 16px 60px;
+        color: var(--color-text-light);
+                border-radius: 12px;
+
+
+
+     &:focus {
+        outline: 2px solid var(--color-md-light);
+     }
+    }
+
+    .hero_button{
+        background-color: var(--c-Blue-500);
+       border-radius: 12px;
+       font-size: var(--font-size-search);
+       color: var(--color-text-light);
+       padding-block: 16px;
+       transition: background-color 150ms ease-in-out;
+
+    &:hover {
+        background-color: var(--color-button-hover);
+        cursor: pointer;
+
+
+    }
+
+    }
+}
+
+}
