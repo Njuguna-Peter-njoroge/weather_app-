@@ -2,17 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 
-  <link rel="icon" tyicon/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="icon" type="images/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
   
+
+  <script src="./script.js" defer></script>
   <title>Frontend Mentor | Weather app</title>
     <link rel="stylesheet" href="/style.css">
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+ 
 </head>
 <body>
 <a href="#main"  class="visually-hidden   skip-link">Skip to main content</a>
@@ -24,8 +22,11 @@
     </a>
 
 
-    <select class="header_dropdown" name="units" id="units">
+    <select class="header_dropdown" name="units" id="ddlunits">
         <option value="">Units</option>
+                <option value="C">Celsius</option>
+              <option value="F">fahrenheit</option>
+
     </select>
 
 </div>
@@ -60,15 +61,15 @@
 
    <div class="current_weather">
           <div class="current_location">
-          <div class="current_city">Berlin Germany</div>
-          <div class="current_date">Teusday , Aug 5 2025</div>
+          <div  id="dvCityCountry" class="current_city">Berlin Germany</div>
+          <div   id="dvCurrDate" class="current_date"></div>
           </div>
 
           <div class="current_info">
             <img  class="current_icons"class="daily_icon" src="./assets/images/icon-sunny.webp" alt="sunny" height="320" width="320">
 
 
-             <div class="current_temp"><span>20</span>&deg;</div>
+             <div  class="current_temp"><span id="dvCurrTemp"  >20</span>&deg;</div>
         </div>
           </div>
 
@@ -79,24 +80,24 @@
 
           <div class=" block current_condition">
             <p class="current_condition_title">Feels like</p>
-            <p id="feeelslike" class="current_condition_value">18&deg;</p>
+            <p class="current_condition_value"><span id="pfeeelslike"></span>&deg;</p>
           </div>
 
             <div class=" block current_condition">
-            <p class="current_condition_title">Himidity</p>
-            <p id="humidity" class="current_condition_value">46%</p>
+            <p class="current_condition_title">Humidity</p>
+            <p class="current_condition_value"><span id="phumidity"></span>%</p>
           </div>
 
 
             <div class=" block current_condition">
             <p class="current_condition_title">wind</p>
-            <p id="wind" class="current_condition_value">14 km/h</p>
+            <p id="pwind" class="current_condition_value"></p>
           </div>
 
 
             <div class=" block current_condition">
             <p class="current_condition_title">precipitation</p>
-            <p id="precipitation" class="current_condition_value">0 mm</p>
+            <p id="pprecipitation" class="current_condition_value"></p>
           </div>
 
         </div>
@@ -110,101 +111,27 @@
 
       <div class="daily_forecast">
 
-        <div class="block  daily_day">
-          <p class="daily_day_title">Tue</p>
+        <div id="dailyforecastDay1" class="block  daily_day">
+          <!-- <p class="daily_day_title"></p>
           <img class="daily_day_icon" src="./assets/images/icon-rain.webp" alt="" height="320" width="320">
 
           <div class="daily_day_temps">
             <p class=" daily_day-high">20&deg;</p>
             <p class=" daily_day-low">14&deg;</p>
 
-          </div>
+          </div> -->
         </div>
 
+<div id="dailyforecastDay2" class="block daily_day"></div>
+<div id="dailyforecastDay3" class="block daily_day"></div>
+<div id="dailyforecastDay4" class="block daily_day"></div>
+<div id="dailyforecastDay5" class="block daily_day"></div>
+<div id="dailyforecastDay6" class="block daily_day"></div>
+<div id="dailyforecastDay7" class="block daily_day"></div>
+<div id="dailyforecastDay8" class="block daily_day"></div>
 
 
-        <div class="block  daily_day">
-          <p class="daily_day_title">Tue</p>
-          <img class="daily_day_icon" src="./assets/images/icon-rain.webp" alt="" height="320" width="320">
 
-          <div class="daily_day_temps">
-            <p class=" daily_day-high">20&deg;</p>
-            <p class=" daily_day-low">14&deg;</p>
-
-          </div>
-        </div>
-
-
-        <div class="block  daily_day">
-          <p class="daily_day_title">Tue</p>
-          <img class="daily_day_icon" src="./assets/images/icon-rain.webp" alt="" height="320" width="320">
-
-          <div class="daily_day_temps">
-            <p class=" daily_day-high">20&deg;</p>
-            <p class=" daily_day-low">14&deg;</p>
-
-          </div>
-        </div>
-
-
-        <div class="block  daily_day">
-          <p class="daily_day_title">Tue</p>
-          <img class="daily_day_icon" src="./assets/images/icon-rain.webp" alt="" height="320" width="320">
-
-          <div class="daily_day_temps">
-            <p class=" daily_day_high">20&deg;</p>
-            <p class=" daily_day_low">14&deg;</p>
-
-          </div>
-        </div>
-
-
-        <div class="block  daily_day">
-          <p class="daily_day_title">Tue</p>
-          <img class="daily_day_icon" src="./assets/images/icon-rain.webp" alt="" height="320" width="320">
-
-          <div class="daily_day_temps">
-            <p class=" daily_day-high">20&deg;</p>
-            <p class=" daily_day-low">14&deg;</p>
-
-          </div>
-        </div>
-
-
-        <div class="block  daily_day">
-          <p class="daily_day_title">Tue</p>
-          <img class="daily_day_icon" src="./assets/images/icon-rain.webp" alt="" height="320" width="320">
-
-          <div class="daily_day_temps">
-            <p class=" daily_day-high">20&deg;</p>
-            <p class=" daily_day-low">14&deg;</p>
-
-          </div>
-        </div>
-
-
-        <div class="block  daily_day">
-          <p class="daily_day_title">Tue</p>
-          <img class="daily_day_icon" src="./assets/images/icon-rain.webp" alt="" height="320" width="320">
-
-          <div class="daily_day_temps">
-            <p class=" daily_day-high">20&deg;</p>
-            <p class=" daily_day-low">14&deg;</p>
-
-          </div>
-        </div>
-
-
-        <div class="block  daily_day">
-          <p class="daily_day_title">Tue</p>
-          <img class="daily_day_icon" src="./assets/images/icon-rain.webp" alt="" height="320" width="320">
-
-          <div class="daily_day_temps">
-            <p class=" daily_day-high">20&deg;</p>
-            <p class=" daily_day-low">14&deg;</p>
-
-          </div>
-        </div>
       </div>
     </section>
 
@@ -220,6 +147,7 @@
 
       <select name="hourly_select" id="hourlyDay">
         <option class="hoourly_select_day" value="">Teusday</option>
+        
       </select>
 
 </div>
