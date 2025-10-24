@@ -15,6 +15,7 @@ let  cityName ,  countryName;
 
 async function getGeoData() {
 
+
       let search = "los Angeles, Ca "
   const url = `https://nominatim.openstreetmap.org/search?q=${search}&format=jsonv2&addressdetails=1`;
   try {
@@ -32,10 +33,13 @@ async function getGeoData() {
 
     getweatherData(lat,lon);
     loadlocationData(result);
+    loadHourlyforecast()
   } catch (error) {
     console.error(error.message);
   }
+
 }
+  getGeoData();
 
 
 function getDayOfWeek(date, weekdaylength) {
@@ -43,7 +47,6 @@ function getDayOfWeek(date, weekdaylength) {
 
 }
 
-getGeoData();
 
 
 function  loadlocationData(loadlocationData) {
@@ -61,23 +64,45 @@ function  loadlocationData(loadlocationData) {
             weekday: "long",
       };
 
-      let date = new Intl.DateTimeFormat("en-US",dateOptions).format(new Date());
+      // let currentDate = new Intl.DateTimeFormat("en-US",dateOptions).format(new Date());
+      // currentDate = new Date();
+
+
+
+      for(let i = 0; i< 7; i++) {
+        let currentDate = new Date();
+       currentDate.setDate(currentDate.getDate() + i);
+      //  console.log(new Intl.DateTimeFormat("en-US",dateOptions).format(currentDate));
+
+        let month = (currentDate.getMonth()) + 1 +"_".toString();
+      let date = currentDate.getDate().toString().padStart(2, "0");
+      let year = currentDate.getFullYear().toString().padStart(2, "0");
+           console.log(`${year}-${month}-${date}`);
+
+
+          
+      }
+     
+function getHours(){
+ for(let h =0; h <= 23; h++) {
+            console.log(h); 
+           }
+}
 
       
-     console.log(date);
 
 
 
       dvCityCountry.textContent = `${cityName} , ${countryName},`;
 
-      dvCurrDate.textContent =  date;
+      dvCurrDate.textContent =  currentDate;
 
 }
 
 async function getweatherData(lat, lon) {
 let temp_unit = "celsius";
 let windUnit= "kmh";
-let precipUnit = "mm";
+let precipUnit = "mm";``
 
 
       if(ddlunits.value === "F"){
@@ -126,24 +151,35 @@ let daily = weather.daily;
 
 for(let i = 0;i < 7; i++) {
 
-      let i = 0;
             let date = new Date (daily.time[i]);
       console.log(date);
-      let dayOfweek = (new Intl.DateTimeFormat("en-US",{
-            weekday: "short"}).format(date));
-
-let dvForecastDay = document.querySelector(`#dailyforecastDay${i + 1}`)
+      let dayOfweek = (new Intl.DateTimeFormat("en-US",{weekday: "short"}).format(date));
+      let dvForecastDay = document.querySelector(`#dailyforecastDay${i + 1}`)
             console.log(dayOfweek);  
-            let imgFilePath = `"./assets/images/icon-${getweatherFileName(daily.weather_code)}.webp"`
+            let weatherCodeName =getweatherCodeName(daily.weather_code[i]);
 
+let DailyHigh = Math.round(daily.temperature_2m_max[i]) + "°";
+let DailyLow = Math.round(daily.temperature_2m_min[i]) + "°";
 
-            // let dvDay = document.querySelector(`#dailyforecastDay${i} .daily_day_title`);
 
 
             //add content
 
 addDailyElement("p", "daily_day_title", dayOfweek, "", dvForecastDay, "afterbegin");
-addDailyElement("img", "daily_day_icon", "", imgFilePath, dvForecastDay, "beforeend");
+addDailyElement("img", "daily_day_icon", "", weatherCodeName, dvForecastDay, "beforeend");
+addDailyElement("div", "daily_day_temps", "", "", dvForecastDay, "beforeend");
+
+
+let dvDailyTemps = dvForecastDay.querySelector(".daily_day_temps")
+
+addDailyElement("p", "daily_day-low", DailyHigh, "", dvDailyTemps, "afterbegin");
+
+
+addDailyElement("p", "daily_day-high", DailyLow, "", dvDailyTemps, "afterbegin");
+
+
+
+
 
 
 
@@ -154,7 +190,7 @@ addDailyElement("img", "daily_day_icon", "", imgFilePath, dvForecastDay, "before
 
 }
 
-function addDailyElement(tag, className, Content,filepath, parentElement,position) {
+function addDailyElement(tag, className, Content,weatherCodeName, parentElement,position) {
       const newelement = document.createElement(tag);
           newelement.setAttribute("class", className);
 
@@ -165,18 +201,23 @@ newelement.appendChild(newContent);
 
 
 if(tag ==="img") {
-      let filePath ;
-      newelement.setAttribute("src", filePath);
+      newelement.setAttribute("src", `/assets/images/icon-${weatherCodeName}.webp`);
+      newelement.setAttribute("alt", weatherCodeName);
+       newelement.setAttribute("height", "320");
+      newelement.setAttribute("width", "320");
+
+
+
 }
  
 parentElement.insertAdjacentElement(position, newelement)
 }
 
-function getweatherFileName(code) {
+function getweatherCodeName(code) {
       const weatherCodes = {
-            0: "sunnny",
-            1:"partly_cloudly",
-            2: "partly_cloudy",
+            0: "sunny",
+            1:"partly-cloudy",
+            2: "partly-cloudy",
             3:"overcast",
             45 :"fog",
             48 :"fog",
@@ -206,13 +247,29 @@ function getweatherFileName(code) {
       };
 
 
-      let fileName = `icon -${weatherCodes[code]}.webp`;
+      return weatherCodes[code];
 
-      return fileName;
+      return codeName;
       return weatherCodes[code];
 
 
 }
 
-      console.log(getweatherFileName(71))
+
+function  loadHourlyforecast() {
+      let currentDay = new Date();
+
+
+        let dateOptions = {
+            year: "numeric",
+            month : "numeric",
+            day: "numeric",
+            weekday: "numeric",
+      };
+
+      let currentDate = new Intl.DateTimeFormat("en-US",dateOptions).format(new Date());
+
+      console.log(currentDate);
+
+}
 
