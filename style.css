@@ -284,7 +284,7 @@ border: 2px solid var(--color-text-light);
         border: none;
         background-color: var(--color-panel-bg-dark);
         font-size: var(--font-size-search);
-        padding: 16px 20px 16px 60px;
+        padding: 16px 20px 16px 60px;       
         color: var(--color-text-light);
                 border-radius: 12px;
 

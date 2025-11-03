@@ -7,7 +7,7 @@ const phumidity = document.querySelector("#phumidity");
 const pwind = document.querySelector("#pwind");
 const pprecipitation = document.querySelector("#pprecipitation");
 
-
+const ddlDay = document.querySelector("#ddlDay");
 
 
 let  cityName ,  countryName;
@@ -33,13 +33,12 @@ async function getGeoData() {
 
     getweatherData(lat,lon);
     loadlocationData(result);
-    loadHourlyforecast()
+    loadHourlyforecast(result)
   } catch (error) {
     console.error(error.message);
   }
 
 }
-  getGeoData();
 
 
 function getDayOfWeek(date, weekdaylength) {
@@ -64,23 +63,7 @@ function  loadlocationData(loadlocationData) {
             weekday: "long",
       };
 
-      // let currentDate = new Intl.DateTimeFormat("en-US",dateOptions).format(new Date());
-      // currentDate = new Date();
-
-
-
-      for(let i = 0; i< 7; i++) {
-        let currentDate = new Date();
-       currentDate.setDate(currentDate.getDate() + i);
-      //  console.log(new Intl.DateTimeFormat("en-US",dateOptions).format(currentDate));
-
-        let month = (currentDate.getMonth()) + 1 +"_".toString();
-      let date = currentDate.getDate().toString().padStart(2, "0");
-      let year = currentDate.getFullYear().toString().padStart(2, "0");
-           console.log(`${year}-${month}-${date}`);
-
-
-          
+  
       }
      
 function getHours(){
@@ -97,7 +80,7 @@ function getHours(){
 
       dvCurrDate.textContent =  currentDate;
 
-}
+
 
 async function getweatherData(lat, lon) {
 let temp_unit = "celsius";
@@ -132,6 +115,10 @@ const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${
 
     loadCurrentlyWeather(result);
     loadDailyforecast(result);
+ loadHourlyforecast(result);
+ populateDayOfWeek();
+
+
   } catch (error) {
     console.error(error.message);
   }
@@ -213,6 +200,32 @@ if(tag ==="img") {
 parentElement.insertAdjacentElement(position, newelement)
 }
 
+
+function addHourlyElement(tag, className, Content,weatherCodeName, parentElement,position) {
+      const newelement = document.createElement(tag);
+          newelement.setAttribute("class", className);
+
+      if(Content !== "") {
+const newContent = document.createTextNode(Content);
+newelement.appendChild(newContent);
+      }
+
+
+if(tag ==="img") {
+      newelement.setAttribute("src", `/assets/images/icon-${weatherCodeName}.webp`);
+      newelement.setAttribute("alt", weatherCodeName);
+       newelement.setAttribute("height", "320");
+      newelement.setAttribute("width", "320");
+
+
+
+}
+ 
+parentElement.insertAdjacentElement(position, newelement)
+}
+
+
+
 function getweatherCodeName(code) {
       const weatherCodes = {
             0: "sunny",
@@ -256,20 +269,108 @@ function getweatherCodeName(code) {
 }
 
 
-function  loadHourlyforecast() {
+function  loadHourlyforecast(weather , dayIndex=0,) {
       let currentDay = new Date();
 
 
-        let dateOptions = {
-            year: "numeric",
-            month : "numeric",
-            day: "numeric",
-            weekday: "numeric",
-      };
 
-      let currentDate = new Intl.DateTimeFormat("en-US",dateOptions).format(new Date());
+
+let firstHour = 24 * dayIndex ;
+let lasthour = 24 * (dayIndex+1) -1;
+
+
+console.log(firstHour, lasthour)
+
+
+let weatherCodes = weather.hourly.weather_code;
+let temps = weather.hourly.temperature_2m;
+let hours = weather.hourly.time;
+
+
+
+for(let h = firstHour;  h < lasthour; i++) {
+
+      let weatherCodeName=  getweatherCodeName(weatherCode[h]);
+     
+      let temp = Math.round(temps[h]) + "°";
+ let hour =new Date() (hours[h]).toLocaleString('en-US', {hour: "numeric", hour12:true});
+
+
+ console.log(hour, weatherCodeName, temp);
+
+
+       let dvForecastHour = document.querySelector(`#dcForecastHour${h + 1}`) 
+
+       
+
+       addDailyElement("img", "hourly_hour-icon", dayOfweek, "", dvForecastHour, "");
+addDailyElement("p", "hourly_hour-time", hour, "", dvForecastHour, "afterbegin");
+
+addDailyElement("p", "hourly_hour_temps", temp, "", dvForecastHour, "afterbegin");
+
+
+
+      console.log(hour, temp, weatherCodes);
+
+
+
+
+
+//weather code 
+
+
+
+
+//hour 
+
+// temperature
+
+           }
+
+
+
+
+      
+
+      let currentDate;
 
       console.log(currentDate);
 
 }
+
+
+function  populateDayOfWeek() {
+
+
+      let currentDate = new Date();
+
+
+    
+
+ 
+
+let currentDay = new Intl.DateTimeFormat("en-US",{weekday: "long",
+}).format(new Date());
+
+      for(i = 0; i < 7; i++) {
+
+ currentDay = new Intl.DateTimeFormat("en-US",dateOptions).format(currentDate);
+      
+      const dayOfweek = document.createTextNode(currentDay);
+      const newOption = document.createElement("option");
+
+      newOption.setAttribute("value", "hoourly_select_day");
+      newOption.setAttribute("value", i);
+      newelement.appendChild(dayOfweek);
+
+ddlDay.insertAdjacentElement("beforeend", newOption);
+
+currentDate.setDate(currentDate.getDate() + 1);
+      }
+
+}
+
+  getGeoData();
+
+
 
